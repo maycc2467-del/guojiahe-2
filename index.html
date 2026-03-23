@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湿地村落文旅体验服务设计 - 高级作品集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #66CC5D;
+            --black: #111111;
+            --gray-900: #1a1a1a;
+            --gray-100: #f4f4f4;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #000;
+            color: var(--black);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        .en-font { font-family: 'Inter', sans-serif; }
+        
+        /* 16:9 Container */
+        .portfolio-wrapper {
+            width: 100vw;
+            max-width: 1600px;
+            margin: 0 auto;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            background: var(--white);
+        }
+        .slide {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--white);
+            display: flex;
+            flex-direction: column;
+            border-bottom: 1px solid #ebebeb;
+            box-sizing: border-box;
+        }
+
+        /* Design System Grids & Decorators */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+        }
+        .crosshair::before, .crosshair::after {
+            content: ''; position: absolute; background: rgba(0,0,0,0.1);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+        
+        /* Typography */
+        .watermark {
+            position: absolute;
+            font-size: 15vw;
+            font-weight: 900;
+            color: rgba(0,0,0,0.02);
+            line-height: 1;
+            z-index: 0;
+            user-select: none;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.05em;
+        }
+        
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Image styling */
+        .ui-mockup {
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.4s ease;
+        }
+        .ui-mockup:hover { transform: translateY(-10px); }
+        
+        .img-cover { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body>
+
+<div class="portfolio-wrapper">
+
+    <!-- 01 COVER -->
+    <section class="slide bg-grid items-center justify-center relative">
+        <div class="watermark top-10 left-10">WETLAND.</div>
+        <div class="z-10 w-full px-24 grid grid-cols-12 gap-6 items-center h-full reveal">
+            <div class="col-span-7">
+                <div class="inline-block px-4 py-1 border border-[#66CC5D] text-[#66CC5D] text-sm font-bold tracking-widest rounded-full mb-6 uppercase en-font">UI/UX Case Study</div>
+                <h1 class="text-[4rem] font-black leading-[1.1] tracking-tight mb-6 text-gray-900">
+                    乡土文化视域下<br>湿地村落文旅体验<br><span class="text-[#66CC5D]">全链路服务设计</span>
+                </h1>
+                <p class="text-xl text-gray-500 mb-10 max-w-xl font-light leading-relaxed">
+                    基于服务设计思维，重构乡村文旅触点。将无形的乡土文化转化为可视化的数字资产，打造沉浸式、全周期的文旅体验。
+                </p>
+                <div class="flex items-center gap-8 border-t border-gray-200 pt-8 mt-12 w-2/3">
+                    <div><div class="text-xs text-gray-400 uppercase en-font font-bold mb-1">Role</div><div class="font-medium">Product Designer</div></div>
+                    <div><div class="text-xs text-gray-400 uppercase en-font font-bold mb-1">Timeline</div><div class="font-medium en-font">2026.03</div></div>
+                    <div><div class="text-xs text-gray-400 uppercase en-font font-bold mb-1">Platform</div><div class="font-medium en-font">iOS / Android</div></div>
+                </div>
+            </div>
+            <div class="col-span-5 relative h-full flex items-center">
+                <div class="absolute w-[120%] h-[120%] bg-[#66CC5D] opacity-10 rounded-full blur-3xl -right-20"></div>
+                <img src="首页.jpg" class="ui-mockup absolute w-[55%] z-20 right-[40%] top-[15%] rotate-[-5deg]" alt="Home">
+                <img src="路线页.jpg" class="ui-mockup absolute w-[55%] z-10 right-0 top-[25%] rotate-[5deg]" alt="Route">
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 BACKGROUND & RESEARCH (新增调研) -->
+    <section class="slide bg-black text-white px-24 py-20 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full opacity-30">
+            <img src="499806.jpg" class="img-cover filter grayscale" alt="Background Context">
+            <div class="absolute inset-0 bg-gradient-to-l from-transparent to-black"></div>
+        </div>
+        
+        <div class="z-10 relative h-full flex flex-col justify-center reveal">
+            <div class="flex items-center gap-4 mb-12">
+                <span class="text-[#66CC5D] font-bold text-2xl en-font">01.</span>
+                <h2 class="text-3xl font-bold tracking-wider">项目溯源与田野调查</h2>
+            </div>
+            
+            <div class="grid grid-cols-12 gap-12">
+                <div class="col-span-6">
+                    <h3 class="text-5xl font-black mb-6 leading-tight">文化失忆与<br>走马观花的乡村</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                        依据《乡土文化视域下湿地村落文旅体验服务设计研究》，我们对典型湿地村落进行了深度调研。发现尽管乡村拥有丰富的红色旅游资源、民歌及非遗资产，但游客体验仍停留在表层。
+                    </p>
+                    <div class="space-y-6 border-l border-[#66CC5D] pl-6">
+                        <div>
+                            <h4 class="text-[#66CC5D] font-bold text-lg mb-1">资产割裂 (Assets Fragmentation)</h4>
+                            <p class="text-sm text-gray-400">乡土文化（如民俗、建筑、历史）分散，缺乏数字化整合载体。</p>
+                        </div>
+                        <div>
+                            <h4 class="text-[#66CC5D] font-bold text-lg mb-1">业态单薄 (Weak Business Model)</h4>
+                            <p class="text-sm text-gray-400">当地村民的农特产与服务缺乏引流渠道，文旅创收转化率极低。</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Abstract Data graphic -->
+                <div class="col-span-6 flex items-center">
+                    <div class="p-4 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl w-full">
+                        <img src="499805.png" class="w-full rounded-xl opacity-90" alt="Research Data">
+                        <p class="text-center text-xs text-gray-500 mt-4 en-font">Fig 1. User Journey & Stakeholder Painpoints Map</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 BUSINESS INTENT (隐性五导家1：业务诉求) -->
+    <section class="slide bg-gray-50 px-24 py-20 relative">
+        <div class="watermark bottom-0 right-10 text-gray-200">BUSINESS</div>
+        <div class="z-10 relative h-full flex flex-col justify-center reveal">
+            <div class="flex items-center gap-4 mb-12">
+                <span class="text-[#66CC5D] font-bold text-2xl en-font">02.</span>
+                <h2 class="text-3xl font-bold tracking-wider text-gray-900">业务诉求洞察</h2>
+                <div class="h-px bg-gray-300 flex-1 ml-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-8 h-[60%]">
+                <div class="bg-white rounded-3xl p-10 shadow-[0_20px_40px_rgba(0,0,0,0.03)] border border-gray-100 flex flex-col justify-between group hover:-translate-y-2 transition-transform">
+                    <div>
+                        <div class="text-5xl font-black text-gray-100 mb-6 group-hover:text-[#66CC5D] transition-colors en-font">01</div>
+                        <h3 class="text-2xl font-bold mb-4">塑造文化IP体验</h3>
+                        <p class="text-gray-500 leading-relaxed text-sm">将无形的村落文脉转化为可感知、可互动的数字资产，提升景区品牌附加值与文化厚度。</p>
+                    </div>
+                    <div class="h-1 w-12 bg-gray-200 group-hover:bg-[#66CC5D] group-hover:w-full transition-all duration-500"></div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-10 shadow-[0_20px_40px_rgba(0,0,0,0.03)] border border-gray-100 flex flex-col justify-between group hover:-translate-y-2 transition-transform">
+                    <div>
+                        <div class="text-5xl font-black text-gray-100 mb-6 group-hover:text-[#66CC5D] transition-colors en-font">02</div>
+                        <h3 class="text-2xl font-bold mb-4">构建商业闭环</h3>
+                        <p class="text-gray-500 leading-relaxed text-sm">通过线上线下服务融合，将流量引导至本地商城与线下实体，赋能村民增收，实现经济向善。</p>
+                    </div>
+                    <div class="h-1 w-12 bg-gray-200 group-hover:bg-[#66CC5D] group-hover:w-full transition-all duration-500"></div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-10 shadow-[0_20px_40px_rgba(0,0,0,0.03)] border border-gray-100 flex flex-col justify-between group hover:-translate-y-2 transition-transform">
+                    <div>
+                        <div class="text-5xl font-black text-gray-100 mb-6 group-hover:text-[#66CC5D] transition-colors en-font">03</div>
+                        <h3 class="text-2xl font-bold mb-4">数据沉淀与长效运营</h3>
+                        <p class="text-gray-500 leading-relaxed text-sm">沉淀用户行为数据与游记资产，为景区后续的服务迭代与精准营销提供数据支撑。</p>
+                    </div>
+                    <div class="h-1 w-12 bg-gray-200 group-hover:bg-[#66CC5D] group-hover:w-full transition-all duration-500"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 USER NEEDS & EMPATHY (隐性五导家2：用户诉求) -->
+    <section class="slide px-24 py-20 bg-white relative">
+        <div class="z-10 relative h-full flex flex-col justify-center reveal">
+            <div class="grid grid-cols-12 gap-16 items-center">
+                <div class="col-span-5">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="text-[#66CC5D] font-bold text-2xl en-font">03.</span>
+                        <h2 class="text-3xl font-bold tracking-wider text-gray-900">用户心智与痛点拆解</h2>
+                    </div>
+                    <p class="text-gray-500 mb-10 leading-relaxed">
+                        基于前期实地调研与深度访谈，我们提炼出目标用户的核心心智模型。游玩不再是为了简单的“到此一游”，而是追求深度参与、效率决策与情感满足。
+                    </p>
+                    <ul class="space-y-8">
+                        <li class="flex items-start">
+                            <div class="w-12 h-12 rounded-full bg-[#EBF8EA] text-[#66CC5D] flex items-center justify-center font-bold text-xl shrink-0">需</div>
+                            <div class="ml-4">
+                                <h4 class="font-bold text-lg mb-1">行前：决策焦虑</h4>
+                                <p class="text-sm text-gray-500">“乡村景点散落，自己做攻略太累，希望有靠谱的路线直接用，且能自由调整。”</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-12 h-12 rounded-full bg-[#EBF8EA] text-[#66CC5D] flex items-center justify-center font-bold text-xl shrink-0">痛</div>
+                            <div class="ml-4">
+                                <h4 class="font-bold text-lg mb-1">行中：体验干瘪</h4>
+                                <p class="text-sm text-gray-500">“除了拍几张风景照不知道还能干嘛，看不懂当地历史，路还容易走错。”</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-span-7">
+                    <!-- Advanced Info Graphic -->
+                    <div class="bg-gray-50 p-8 rounded-[2rem] border border-gray-100 relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 w-40 h-40 bg-[#66CC5D] opacity-10 rounded-full blur-2xl"></div>
+                        <img src="63.png" class="w-full h-auto rounded-xl mix-blend-multiply" alt="User Needs Synthesis Model">
+                        <div class="absolute bottom-4 left-0 w-full text-center">
+                            <span class="bg-white/80 backdrop-blur px-4 py-1 rounded-full text-xs font-bold text-gray-500 shadow-sm en-font">User Painpoints Matrix</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 DESIGN GOALS (隐性五导家3：设计目标推导) -->
+    <section class="slide bg-[#111] text-white px-24 py-20 relative overflow-hidden">
+        <!-- Connecting Lines Background -->
+        <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 200 100 Q 400 400 800 300 T 1400 600" fill="none" stroke="#66CC5D" stroke-width="2" stroke-dasharray="10 10"/>
+        </svg>
+
+        <div class="z-10 relative h-full flex flex-col justify-center text-center reveal">
+            <h2 class="text-sm font-bold tracking-[0.3em] text-[#66CC5D] uppercase mb-4 en-font">From Insights to Goals</h2>
+            <h3 class="text-5xl font-black mb-16">诉求转译与设计目标定调</h3>
+            
+            <div class="grid grid-cols-3 gap-12 max-w-5xl mx-auto w-full">
+                <!-- Goal 1 -->
+                <div class="relative">
+                    <div class="text-[8rem] font-black text-white/5 absolute -top-16 left-1/2 -translate-x-1/2 en-font">1</div>
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl backdrop-blur-md relative z-10 hover:border-[#66CC5D]/50 transition-colors">
+                        <div class="w-16 h-16 mx-auto bg-[#66CC5D] rounded-full mb-6 flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">场景化结构重组</h4>
+                        <p class="text-gray-400 text-sm">打破传统功能堆砌，围绕“游前-游中-游后”时间轴折叠信息，降低认知门槛。</p>
+                    </div>
+                </div>
+                <!-- Goal 2 -->
+                <div class="relative">
+                    <div class="text-[8rem] font-black text-white/5 absolute -top-16 left-1/2 -translate-x-1/2 en-font">2</div>
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl backdrop-blur-md relative z-10 hover:border-[#66CC5D]/50 transition-colors">
+                        <div class="w-16 h-16 mx-auto bg-[#66CC5D] rounded-full mb-6 flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">原生情感链接</h4>
+                        <p class="text-gray-400 text-sm">提取湿地自然色彩，结合大圆角与微观插画，传递“治愈、呼吸感”的视觉情绪。</p>
+                    </div>
+                </div>
+                <!-- Goal 3 -->
+                <div class="relative">
+                    <div class="text-[8rem] font-black text-white/5 absolute -top-16 left-1/2 -translate-x-1/2 en-font">3</div>
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl backdrop-blur-md relative z-10 hover:border-[#66CC5D]/50 transition-colors">
+                        <div class="w-16 h-16 mx-auto bg-[#66CC5D] rounded-full mb-6 flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">多维游戏化激励</h4>
+                        <p class="text-gray-400 text-sm">构建 LBS 地理打卡与成就徽章系统，将枯燥的文化科普转化为探索寻宝。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06 DESIGN SYSTEM (视觉规范) -->
+    <section class="slide px-24 py-20 bg-white relative">
+        <div class="watermark top-10 right-10">SYSTEM</div>
+        <div class="z-10 relative h-full flex flex-col justify-center reveal">
+            <div class="grid grid-cols-12 gap-16 items-center">
+                <div class="col-span-4">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="text-[#66CC5D] font-bold text-2xl en-font">04.</span>
+                        <h2 class="text-3xl font-bold tracking-wider text-gray-900">视觉基因池构建</h2>
+                    </div>
+                    <p class="text-gray-500 mb-8 leading-relaxed text-sm">
+                        为了匹配“乡土、自然、治愈”的产品调性，视觉基因池摒弃了锐利的工业感。提取湿地生态的主题色 <strong>#66CC5D</strong> 作为牵引，采用 20px 大圆角卡片、毛玻璃层级以及微拟物 2.5D 图标，重塑服务温度。
+                    </p>
+                    <!-- Color Swatches -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl shadow-lg bg-[#66CC5D]"></div>
+                            <div>
+                                <div class="font-bold">Eco Green (Primary)</div>
+                                <div class="text-xs text-gray-400 font-mono">#66CC5D</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl border border-gray-200 bg-[#F7F9F8]"></div>
+                            <div>
+                                <div class="font-bold text-sm">Off-White (Bg)</div>
+                                <div class="text-xs text-gray-400 font-mono">#F7F9F8</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-8">
+                    <div class="bg-gray-50 p-10 rounded-[2rem] border border-gray-100 flex justify-center shadow-inner">
+                        <img src="64.png" class="w-[80%] object-contain" alt="Design Components & Icons">
+                    </div>
+                    <p class="text-right text-xs text-gray-400 mt-3 en-font">Fig 2. Component Library & Assets Specification</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 07 EXECUTION 1: DISCOVERY (首页与结构) -->
+    <section class="slide px-24 py-16 bg-[#F8FAF8] relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-1/3 h-full bg-white rounded-l-[4rem] shadow-[-20px_0_50px_rgba(0,0,0,0.02)]"></div>
+        <div class="z-10 relative h-full grid grid-cols-12 gap-12 items-center reveal">
+            <!-- Text Strategy -->
+            <div class="col-span-4">
+                <div class="inline-block px-3 py-1 bg-[#EBF8EA] text-[#66CC5D] text-xs font-bold rounded mb-4 en-font">05 / Strategy One</div>
+                <h2 class="text-3xl font-bold mb-6 leading-tight">降噪与结构重塑：<br>沉浸式内容聚合</h2>
+                <div class="space-y-6 text-gray-600 text-sm leading-relaxed">
+                    <p>
+                        <strong class="block text-gray-900 mb-1">问题与打法：</strong>
+                        传统文旅APP首屏往往塞满复杂的金刚区。我们采用“降噪”策略，首屏头部使用全屏出血级湿地摄影图，奠定原生情绪基调。
+                    </p>
+                    <p>
+                        <strong class="block text-gray-900 mb-1">瀑布流推荐阵列：</strong>
+                        采用卡片化瀑布流（Waterfalls）分发“猜你喜欢”内容，结合用户标签精准推送图文游记，提升内容的滑动探索欲望，完成“发现”阶段的业务引流。
+                    </p>
+                </div>
+            </div>
+            <!-- Mockups -->
+            <div class="col-span-8 flex justify-center gap-8 relative h-full items-center">
+                <div class="w-[38%] translate-y-8 relative">
+                    <img src="首页.jpg" class="ui-mockup w-full" alt="首页">
+                    <!-- Callout Label -->
+                    <div class="absolute -left-10 top-1/4 glass-card px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#66CC5D]"></span>
+                        <span class="text-xs font-bold whitespace-nowrap">沉浸式头部气象组件</span>
+                    </div>
+                </div>
+                <div class="w-[38%] -translate-y-8 relative">
+                    <img src="定位页.jpg" class="ui-mockup w-full" alt="定位与导览">
+                     <div class="absolute -right-8 bottom-1/4 glass-card px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#66CC5D]"></span>
+                        <span class="text-xs font-bold whitespace-nowrap">LBS 设施快速检索</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 08 EXECUTION 2: ROUTING (路线与场景) -->
+    <section class="slide px-24 py-16 bg-white relative">
+        <div class="z-10 relative h-full grid grid-cols-12 gap-12 items-center reveal">
+            <!-- Mockups Left -->
+            <div class="col-span-8 flex justify-center gap-8 relative h-full items-center">
+                <div class="w-[38%] -translate-y-4">
+                    <img src="路线页.jpg" class="ui-mockup w-full" alt="路线概览">
+                </div>
+                <div class="w-[38%] translate-y-12">
+                    <img src="路线页—定制路线.jpg" class="ui-mockup w-full" alt="定制路线">
+                </div>
+            </div>
+            <!-- Text Right -->
+            <div class="col-span-4">
+                <div class="inline-block px-3 py-1 bg-[#EBF8EA] text-[#66CC5D] text-xs font-bold rounded mb-4 en-font">06 / Strategy Two</div>
+                <h2 class="text-3xl font-bold mb-6 leading-tight">把控制权交还用户：<br>场景化路线定制</h2>
+                <div class="space-y-6 text-gray-600 text-sm leading-relaxed">
+                    <p>
+                        <strong class="block text-gray-900 mb-1">解决众口难调的痛点：</strong>
+                        从“提供单一信息”向“提供服务工具”转变。设计了“双线并行”的路线决策机制。
+                    </p>
+                    <ul class="space-y-4 border-l-2 border-gray-100 pl-4 mt-4">
+                        <li>
+                            <span class="font-bold text-gray-800">模块化官方推荐：</span>为懒人提供“古建游”、“亲子游”等即插即用卡片，包含总里程与预计耗时。
+                        </li>
+                        <li>
+                            <span class="font-bold text-[#66CC5D]">购物车式自由定制：</span>引入类似电商购物车的交互心智。用户可自由拖拽增删景点节点，系统自动重算最优路径，极大地缓解了行程规划焦虑。
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 09 EXECUTION 3: GAMIFICATION (徽章与详情) -->
+    <section class="slide px-24 py-16 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute w-[800px] h-[800px] bg-[#66CC5D] opacity-10 rounded-full blur-[100px] top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="z-10 relative h-full grid grid-cols-12 gap-12 items-center reveal">
+            <div class="col-span-5">
+                <div class="inline-block px-3 py-1 bg-white/10 text-[#66CC5D] text-xs font-bold rounded mb-4 en-font">07 / Strategy Three</div>
+                <h2 class="text-3xl font-bold mb-6 leading-tight text-white">文化资产活化：<br>LBS 打卡与微观探索</h2>
+                <div class="space-y-6 text-gray-400 text-sm leading-relaxed">
+                    <p>
+                        <strong class="block text-white mb-1">化枯燥为寻宝游戏 (Gamification)：</strong>
+                        将厚重的湿地乡土文化降维。结合用户的 LBS 定位，到达实地触发“数字打卡”机制。
+                    </p>
+                    <p>
+                        <strong class="block text-white mb-1">视觉呈现亮点：</strong>
+                        详情页采用大留白与清晰的图文排版，避免阅读疲劳。打卡徽章则抛弃真实图片，采用 <strong>2.5D 微拟物插画</strong>（如古桥、特产等符号），极大提升了收集趣味与视觉表现力，有效延长了用户在单个景点的停留时间。
+                    </p>
+                </div>
+            </div>
+            <!-- Mockups -->
+            <div class="col-span-7 flex justify-end gap-8 relative h-full items-center">
+                <div class="w-[42%] z-20">
+                    <img src="路线页-打卡徽章.jpg" class="ui-mockup w-full border-4 border-gray-800 shadow-[0_30px_60px_rgba(102,204,93,0.15)]" alt="打卡徽章">
+                </div>
+                <div class="w-[42%] mt-20 opacity-90 scale-95">
+                    <img src="路线页—景点详情.jpg" class="ui-mockup w-full border-4 border-gray-800" alt="景点详情">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10 EXECUTION 4: BUSINESS LOOP (服务与商城) -->
+    <section class="slide px-24 py-16 bg-white relative">
+         <div class="watermark bottom-10 left-10">COMMERCE</div>
+         <div class="z-10 relative h-full flex flex-col justify-center reveal">
+             <div class="text-center mb-12">
+                 <div class="inline-block px-3 py-1 bg-[#EBF8EA] text-[#66CC5D] text-xs font-bold rounded mb-4 en-font">08 / Business Loop</div>
+                 <h2 class="text-3xl font-bold text-gray-900">商业向善：助农生态与用户沉淀</h2>
+                 <p class="text-gray-500 mt-4 text-sm max-w-2xl mx-auto">
+                     打通“体验-变现-沉淀”的最后一环。将线下沉重的特产购买转化为线上轻量级体验，同时构建成就系统固化用户关系。
+                 </p>
+             </div>
+             
+             <div class="flex justify-center gap-12 items-end">
+                 <!-- 1 -->
+                 <div class="w-[22%] text-center group">
+                     <img src="服务页.png" class="ui-mockup w-full mb-6 mx-auto" alt="服务总览">
+                     <h4 class="font-bold text-gray-800">公共服务枢纽</h4>
+                     <p class="text-xs text-gray-500 mt-2">整合票务、导览与救助的集中入口</p>
+                 </div>
+                 <!-- 2 -->
+                 <div class="w-[22%] text-center group -translate-y-8">
+                     <div class="relative">
+                         <div class="absolute inset-0 bg-[#66CC5D] opacity-0 group-hover:opacity-20 rounded-[24px] transition-opacity blur-xl z-0"></div>
+                         <img src="服务页-商城.jpg" class="ui-mockup w-full mb-6 mx-auto relative z-10" alt="助农商城">
+                     </div>
+                     <h4 class="font-bold text-gray-800">助农文创商城</h4>
+                     <p class="text-xs text-gray-500 mt-2">官方背书，解决被坑痛点，快递到家释放游玩双手</p>
+                 </div>
+                 <!-- 3 -->
+                 <div class="w-[22%] text-center group">
+                     <img src="我的.jpg" class="ui-mockup w-full mb-6 mx-auto" alt="个人中心">
+                     <h4 class="font-bold text-gray-800">游记与资产沉淀</h4>
+                     <p class="text-xs text-gray-500 mt-2">徽章墙展示，促发社交分享裂变</p>
+                 </div>
+             </div>
+         </div>
+    </section>
+
+    <!-- 11 RESULTS & CONCLUSION (隐性五导家5：数据与验证闭环) -->
+    <section class="slide bg-gray-50 px-24 py-20 relative items-center justify-center">
+        <div class="bg-white w-full h-full rounded-[3rem] shadow-xl border border-gray-100 p-16 flex flex-col justify-center reveal relative overflow-hidden">
+            <!-- Deco -->
+            <div class="absolute right-0 top-0 w-64 h-64 bg-[#66CC5D] opacity-5 rounded-bl-full"></div>
+            
+            <div class="text-center mb-16 relative z-10">
+                <h2 class="text-4xl font-black mb-4">设计价值验证 <span class="text-[#66CC5D]">The Loop</span></h2>
+                <p class="text-gray-500">通过完整的服务触点设计，我们成功实现了体验与商业的双赢闭环。</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-12 relative z-10">
+                <div class="text-center p-8">
+                    <div class="text-[#66CC5D] text-5xl font-black mb-4 en-font">User</div>
+                    <h4 class="text-xl font-bold mb-2 text-gray-900">体验连贯性提升</h4>
+                    <p class="text-sm text-gray-500">线上定制+线下导航无缝衔接，降低规划焦虑，极大提升了游客满意度指标（CSAT）。</p>
+                </div>
+                <div class="text-center p-8 border-x border-gray-100">
+                    <div class="text-[#66CC5D] text-5xl font-black mb-4 en-font">Culture</div>
+                    <h4 class="text-xl font-bold mb-2 text-gray-900">乡土文化有效激活</h4>
+                    <p class="text-sm text-gray-500">通过徽章系统，原本无人问津的历史碑文与古建获得了极高的扫描与阅读转化率。</p>
+                </div>
+                <div class="text-center p-8">
+                    <div class="text-[#66CC5D] text-5xl font-black mb-4 en-font">Business</div>
+                    <h4 class="text-xl font-bold mb-2 text-gray-900">乡村经济赋能</h4>
+                    <p class="text-sm text-gray-500">将体验流量转化为商城订单，打通了助农产品的线上销售闭环，实现了商业向善目标。</p>
+                </div>
+            </div>
+            
+            <div class="mt-auto text-center pt-8 border-t border-gray-100 w-1/2 mx-auto">
+                <p class="text-xs text-gray-400 font-bold tracking-[0.2em] uppercase en-font">Thank you for reading</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // Reveal Animation Logic based on Intersection Observer
+    document.addEventListener('DOMContentLoaded', () => {
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Optional: Stop observing once revealed for better performance
+                    // observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+    });
+</script>
+
+</body>
+</html>
